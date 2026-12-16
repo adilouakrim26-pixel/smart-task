@@ -1,0 +1,6 @@
+{
+  "name": "Mon Cahier",
+  "description": "Assistant d'étude IA transformant vos cours PDF et PPTX en cahier bilingue (Français & Darija) avec QCM collaboratif partagé à deux.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

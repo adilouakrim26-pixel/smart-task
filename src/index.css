@@ -1,0 +1,785 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-y: auto;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f7f6f3;
+  background-image:
+    radial-gradient(ellipse 80% 42% at 50% -8%, rgba(190, 18, 60, 0.04), transparent 70%),
+    radial-gradient(rgba(120, 113, 108, 0.075) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  background-repeat: no-repeat, repeat;
+  color: #14171f;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.dark body {
+  background-color: #090c12;
+  background-image:
+    radial-gradient(ellipse 75% 40% at 50% -10%, rgba(190, 18, 60, 0.08), transparent 72%),
+    radial-gradient(rgba(148, 163, 184, 0.042) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  background-repeat: no-repeat, repeat;
+  color: #f1f5f9;
+  letter-spacing: 0.005em;
+}
+
+/* Silky crossfade only during active light/dark switch (never on load or resize) */
+html.theme-switching,
+html.theme-switching body,
+html.theme-switching *:not(.cahier-force-light):not(.cahier-force-light *):not(.polycop-force-light):not(.polycop-force-light *) {
+  transition-property: background-color, color, border-color, box-shadow, fill, stroke !important;
+  transition-duration: 240ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+::selection {
+  background-color: rgba(190, 18, 60, 0.16);
+  color: inherit;
+}
+
+html.dark ::selection {
+  background-color: rgba(251, 113, 133, 0.24);
+}
+
+:focus-visible {
+  outline: 2px solid #be123c;
+  outline-offset: 2px;
+}
+
+html.dark :focus-visible {
+  outline-color: #fb7185;
+}
+
+button,
+a,
+select,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes settleIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes iconPop {
+  0% {
+    transform: scale(0.88);
+  }
+  65% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-settle {
+  animation: settleIn 140ms var(--ease-settle) both;
+}
+
+.animate-icon-pop {
+  animation: iconPop 180ms var(--ease-settle) both;
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 180px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+/* Subtle fine graph pattern for tactile notebook covers */
+.cover-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Editorial Mon Cahier Paper Canvas */
+.cahier-paper {
+  position: relative;
+  background-color: #ffffff;
+  color: #111827;
+  width: 100%;
+  max-width: 794px;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid #e5e2dc;
+  border-radius: 14px;
+  overflow: hidden;
+  /* Layered physical paper stack edge + soft desk shadow */
+  box-shadow:
+    0 2px 0 0 #f1efe9,
+    0 3px 0 0 #dfdcd4,
+    0 24px 48px -20px rgba(24, 24, 27, 0.16),
+    0 4px 12px -4px rgba(24, 24, 27, 0.06);
+  /* Crisp ruled horizontal hairlines every 26px */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 25px,
+    #edf1f6 25px,
+    #edf1f6 26px
+  );
+  background-position: 0 70px;
+}
+
+.cahier-margin-double {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 34px;
+  width: 4px;
+  border-left: 1.5px solid rgba(190, 18, 60, 0.58);
+  border-right: 1px solid rgba(244, 63, 94, 0.4);
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (min-width: 640px) {
+  .cahier-margin-double {
+    left: 56px;
+  }
+}
+
+.cahier-top-bar {
+  height: 24px;
+  background-color: #ffffff;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+@media (min-width: 640px) {
+  .cahier-top-bar {
+    padding: 0 18px;
+  }
+}
+
+.cahier-punch-hole {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #f3f1ed;
+  border: 1px solid #d6d3cd;
+  box-shadow: inset 0 1px 1.5px rgba(0, 0, 0, 0.14);
+  display: inline-block;
+}
+
+.cahier-ribbon {
+  position: relative;
+  z-index: 3;
+  height: 50px;
+  background: linear-gradient(135deg, #be123c 0%, #9f1239 55%, #881337 100%);
+  color: #ffffff;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16), 0 2px 6px rgba(136, 19, 55, 0.18);
+}
+
+@media (min-width: 640px) {
+  .cahier-ribbon {
+    padding: 0 32px;
+    font-size: 15px;
+  }
+}
+
+.cahier-body {
+  padding: 16px 16px 24px 48px;
+}
+
+@media (min-width: 640px) {
+  .cahier-body {
+    padding: 18px 34px 28px 76px;
+  }
+}
+
+.cahier-legend-line {
+  font-size: 10px;
+  line-height: 1.55;
+  text-align: center;
+  margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 640px) {
+  .cahier-legend-line {
+    font-size: 10.5px;
+    line-height: 26px;
+  }
+}
+
+.cahier-line-text {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 26px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cahier-darija-text {
+  font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px;
+  line-height: 26px;
+  margin: 0;
+  direction: rtl;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.cahier-large-text .cahier-line-text {
+  font-size: 14.5px;
+}
+
+.cahier-large-text .cahier-darija-text {
+  font-size: 14px;
+}
+
+.cahier-divider {
+  text-align: center;
+  font-size: 10px;
+  line-height: 26px;
+  color: #cbd5e1;
+  letter-spacing: 0.35em;
+  margin: 4px 0 10px 0;
+}
+
+.cahier-footer-motto {
+  text-align: center;
+  font-size: 11px;
+  line-height: 26px;
+  color: #4f46e5;
+  font-weight: 500;
+  padding: 10px 16px 18px 48px;
+}
+
+@media (min-width: 640px) {
+  .cahier-footer-motto {
+    padding: 10px 34px 20px 76px;
+  }
+}
+
+/* Lock crisp A4 geometry when exporting PDF on any viewport */
+.cahier-force-light {
+  width: 794px !important;
+  min-width: 794px !important;
+  max-width: 794px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+.cahier-force-light .no-print {
+  display: none !important;
+}
+
+.cahier-force-light .cahier-ribbon {
+  height: auto !important;
+  min-height: 46px !important;
+  padding: 10px 28px !important;
+  box-shadow: none !important;
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+  background: linear-gradient(135deg, #be123c 0%, #9f1239 55%, #881337 100%) !important;
+}
+
+.cahier-force-light .cahier-ribbon > span {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  word-break: break-word !important;
+}
+
+.cahier-force-light .cahier-line-text {
+  font-size: 13px !important;
+}
+
+.cahier-force-light .cahier-darija-text {
+  font-size: 12.5px !important;
+}
+
+.cahier-force-light .cahier-margin-double {
+  left: 56px !important;
+}
+
+.cahier-force-light .cahier-body {
+  padding: 18px 32px 26px 74px !important;
+}
+
+.cahier-force-light .cahier-footer-motto {
+  padding: 10px 32px 18px 74px !important;
+}
+
+.cahier-force-light .cahier-figure-aside {
+  float: left !important;
+  width: 33% !important;
+  max-width: 222px !important;
+  margin-right: 14px !important;
+  margin-bottom: 4px !important;
+}
+
+.cahier-force-light .cahier-figure-img {
+  max-height: 148px !important;
+}
+
+.ink-red {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.ink-green {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.ink-black {
+  color: #111827;
+  font-weight: 700;
+}
+
+.ink-purple {
+  color: #7e22ce;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.ink-blue {
+  color: #1d4ed8;
+  font-weight: 400;
+}
+
+.darija-red {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.darija-green {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.darija-blue {
+  color: #1d4ed8;
+  font-weight: 400;
+}
+
+.darija-black {
+  color: #111827;
+  font-weight: 700;
+}
+
+.darija-purple {
+  color: #7e22ce;
+  font-weight: 600;
+}
+
+/* Refined Obsidian Night Notebook Mode (reverts to crisp white A4 for PDF export & printing) */
+html.dark .cahier-paper:not(.cahier-force-light) {
+  background-color: #111723;
+  color: #f1f5f9;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 2px 0 0 #161d2b,
+    0 3px 0 0 rgba(255, 255, 255, 0.06),
+    0 24px 52px -20px rgba(0, 0, 0, 0.78);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 25px,
+    rgba(148, 163, 184, 0.085) 25px,
+    rgba(148, 163, 184, 0.085) 26px
+  );
+}
+
+html.dark .cahier-paper:not(.cahier-force-light) .cahier-top-bar {
+  background-color: #111723;
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+html.dark .cahier-paper:not(.cahier-force-light) .cahier-punch-hole {
+  background-color: #090c12;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+html.dark .cahier-paper:not(.cahier-force-light) .cahier-ribbon {
+  background: linear-gradient(135deg, #be123c 0%, #9f1239 55%, #881337 100%);
+}
+
+html.dark .cahier-paper:not(.cahier-force-light) .cahier-margin-double {
+  border-left-color: rgba(251, 113, 133, 0.35);
+  border-right-color: rgba(159, 18, 57, 0.35);
+}
+
+html.dark .cahier-paper:not(.cahier-force-light) .cahier-divider {
+  color: rgba(148, 163, 184, 0.28);
+}
+
+html.dark .cahier-paper:not(.cahier-force-light) .ink-red,
+html.dark .cahier-paper:not(.cahier-force-light) .darija-red {
+  color: #fda4af;
+}
+
+html.dark .cahier-paper:not(.cahier-force-light) .ink-green,
+html.dark .cahier-paper:not(.cahier-force-light) .darija-green {
+  color: #6ee7b7;
+}
+
+html.dark .cahier-paper:not(.cahier-force-light) .ink-black,
+html.dark .cahier-paper:not(.cahier-force-light) .darija-black {
+  color: #f8fafc;
+}
+
+html.dark .cahier-paper:not(.cahier-force-light) .ink-purple,
+html.dark .cahier-paper:not(.cahier-force-light) .darija-purple {
+  color: #d8b4fe;
+}
+
+html.dark .cahier-paper:not(.cahier-force-light) .ink-blue,
+html.dark .cahier-paper:not(.cahier-force-light) .darija-blue {
+  color: #93c5fd;
+}
+
+html.dark .cahier-paper:not(.cahier-force-light) .cahier-footer-motto {
+  color: #a5b4fc;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  body,
+  html.dark body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .cahier-paper {
+    width: 100% !important;
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 25px,
+      #e2e8f0 25px,
+      #e2e8f0 26px
+    ) !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .cahier-top-bar {
+    background-color: #ffffff !important;
+    border-bottom-color: #f1f5f9 !important;
+  }
+
+  .cahier-ribbon {
+    background: #9f1239 !important;
+    color: #ffffff !important;
+    height: auto !important;
+    min-height: 44px !important;
+    padding: 10px 28px !important;
+    box-shadow: none !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cahier-ribbon > span {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+
+  .cahier-margin-double {
+    left: 56px !important;
+    border-left-color: #ef4444 !important;
+    border-right-color: #fca5a5 !important;
+  }
+
+  .cahier-body {
+    padding: 16px 32px 26px 74px !important;
+  }
+
+  .ink-red, .darija-red { color: #dc2626 !important; }
+  .ink-green, .darija-green { color: #15803d !important; }
+  .ink-black, .darija-black { color: #111827 !important; }
+  .ink-purple, .darija-purple { color: #7e22ce !important; }
+  .ink-blue, .darija-blue { color: #1d4ed8 !important; }
+
+  .polycop-sheet {
+    width: 100% !important;
+    max-width: 100% !important;
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .polycop-sheet .polycop-dark-surface {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #111827 !important;
+  }
+
+  .polycop-sheet .polycop-muted {
+    color: #475569 !important;
+  }
+
+  .polycop-sheet .polycop-rose-accent {
+    color: #9f1239 !important;
+  }
+
+  .polycop-break-before {
+    break-before: page;
+    page-break-before: always;
+  }
+}
+
+/* Polycopié Printable Booklet Canvas (Compact Page-Saving Default) */
+.polycop-sheet {
+  background-color: #ffffff;
+  color: #111827;
+  width: 100%;
+  max-width: 794px;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid #e5e2dc;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow:
+    0 2px 0 0 #f1efe9,
+    0 3px 0 0 #dfdcd4,
+    0 20px 44px -20px rgba(24, 24, 27, 0.14);
+}
+
+html.dark .polycop-sheet:not(.polycop-force-light) {
+  background-color: #111723;
+  color: #f1f5f9;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 52px -20px rgba(0, 0, 0, 0.78);
+}
+
+html.dark .polycop-sheet:not(.polycop-force-light) .ink-red,
+html.dark .polycop-sheet:not(.polycop-force-light) .darija-red {
+  color: #fda4af;
+}
+
+html.dark .polycop-sheet:not(.polycop-force-light) .ink-green,
+html.dark .polycop-sheet:not(.polycop-force-light) .darija-green {
+  color: #6ee7b7;
+}
+
+html.dark .polycop-sheet:not(.polycop-force-light) .ink-black,
+html.dark .polycop-sheet:not(.polycop-force-light) .darija-black {
+  color: #f8fafc;
+}
+
+html.dark .polycop-sheet:not(.polycop-force-light) .ink-purple,
+html.dark .polycop-sheet:not(.polycop-force-light) .darija-purple {
+  color: #d8b4fe;
+}
+
+html.dark .polycop-sheet:not(.polycop-force-light) .ink-blue,
+html.dark .polycop-sheet:not(.polycop-force-light) .darija-blue {
+  color: #93c5fd;
+}
+
+.polycop-line-fr {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 12.2px;
+  line-height: 1.5;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.polycop-line-dr {
+  font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+  font-size: 11.8px;
+  line-height: 1.55;
+  margin: 0;
+  direction: rtl;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.polycop-compact .polycop-line-fr {
+  font-size: 10.6px;
+  line-height: 1.38;
+}
+
+.polycop-compact .polycop-line-dr {
+  font-size: 10.2px;
+  line-height: 1.42;
+}
+
+.polycop-force-light {
+  width: 794px !important;
+  max-width: 794px !important;
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.polycop-force-light .polycop-dark-surface {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #111827 !important;
+}
+
+.polycop-force-light .polycop-muted {
+  color: #475569 !important;
+}
+
+.polycop-force-light .polycop-rose-accent {
+  color: #9f1239 !important;
+}
+
+.polycop-force-light .polycop-figure-aside {
+  float: left !important;
+  width: 31% !important;
+  max-width: 205px !important;
+  margin-right: 12px !important;
+  margin-bottom: 3px !important;
+}
+
+/* Selectable PDF.js TextLayer overlay for crisp document reading & text selection */
+.pdf-text-layer {
+  color-scheme: only light;
+  position: absolute;
+  inset: 0;
+  text-align: initial;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 2;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor, 1) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+.pdf-text-layer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.pdf-text-layer > :not(.markedContent),
+.pdf-text-layer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.pdf-text-layer .markedContent {
+  display: contents;
+}
+
+.pdf-text-layer ::selection {
+  background: rgba(190, 18, 60, 0.22);
+  color: transparent;
+}
+

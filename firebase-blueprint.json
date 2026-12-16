@@ -1,0 +1,733 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile for an authenticated student",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "activeRoomId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "activeRoomId", "createdAt", "updatedAt"]
+    },
+    "StudyRoom": {
+      "title": "StudyRoom",
+      "description": "Shared collaborative study room for two partners",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list of member UIDs (max 5)"
+        },
+        "customRules": {
+          "type": "string",
+          "maxLength": 15000
+        },
+        "activeLessonId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["code", "name", "ownerId", "memberUids", "customRules", "activeLessonId", "createdAt", "updatedAt"]
+    },
+    "RoomMember": {
+      "title": "RoomMember",
+      "description": "Public display info for a member inside a study room (no PII)",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "partner"]
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "joinedAt", "updatedAt"]
+    },
+    "RoomModule": {
+      "title": "RoomModule",
+      "description": "Academic module folder inside a study room",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "color": {
+          "type": "string",
+          "enum": ["teal", "amber", "slate", "emerald", "violet", "blue", "green", "rose"]
+        },
+        "order": {
+          "type": "integer"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "color", "order", "createdBy", "createdAt", "updatedAt"]
+    },
+    "LessonCahier": {
+      "title": "LessonCahier",
+      "description": "Professor lesson synthesized into Mon Cahier French + Darija format",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "moduleId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "creatorName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "fileType": {
+          "type": "string",
+          "enum": ["pdf", "pptx"]
+        },
+        "sourceStats": {
+          "type": "object"
+        },
+        "cahierData": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["roomId", "createdBy", "creatorName", "title", "subject", "fileName", "fileType", "sourceStats", "cahierData", "createdAt", "updatedAt"]
+    },
+    "QcmQuiz": {
+      "title": "QcmQuiz",
+      "description": "Generated QCM quiz shared within the study room (up to 50 questions)",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "creatorName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "count": {
+          "type": "integer"
+        },
+        "format": {
+          "type": "string",
+          "enum": ["single_choice", "multiple_choice", "true_false", "clinical_case", "mixed"]
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["facile", "moyen", "difficile"]
+        },
+        "questions": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["roomId", "lessonId", "lessonTitle", "createdBy", "creatorName", "title", "count", "format", "difficulty", "questions", "createdAt", "updatedAt"]
+    },
+    "QcmAttempt": {
+      "title": "QcmAttempt",
+      "description": "Live collaborative QCM attempt for one room member",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "qcmId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "answers": {
+          "type": "object"
+        },
+        "currentIndex": {
+          "type": "integer"
+        },
+        "score": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "submitted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["roomId", "qcmId", "userId", "displayName", "answers", "currentIndex", "score", "totalQuestions", "submitted", "createdAt", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global application configuration controlled exclusively by the super admin account",
+      "type": "object",
+      "properties": {
+        "announcement": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "maintenanceMode": {
+          "type": "boolean"
+        },
+        "maintenanceMessage": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "allowNewRooms": {
+          "type": "boolean"
+        },
+        "allowUploads": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["announcement", "maintenanceMode", "maintenanceMessage", "allowNewRooms", "allowUploads", "updatedBy", "updatedAt"]
+    },
+    "ChunkCacheEntry": {
+      "title": "ChunkCacheEntry",
+      "description": "Cached AI summary for a single source chunk keyed by sha256(chunkText + promptVersion + modelId)",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cacheKey": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "chunkTextHash": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "promptVersion": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "modelId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "cahierData": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "cacheKey", "chunkTextHash", "promptVersion", "modelId", "cahierData", "createdAt", "updatedAt"]
+    },
+    "NotebookCacheEntry": {
+      "title": "NotebookCacheEntry",
+      "description": "Cached complete Mon Cahier notebook keyed by sha256(fileTextHash + promptVersion + fileType)",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cacheKey": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "fileTextHash": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "promptVersion": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "detailLevel": {
+          "type": "string",
+          "enum": ["court", "equilibre", "complet"]
+        },
+        "fileType": {
+          "type": "string",
+          "enum": ["pdf", "pptx"]
+        },
+        "cahierData": {
+          "type": "object"
+        },
+        "sourceStats": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "cacheKey", "fileTextHash", "promptVersion", "detailLevel", "fileType", "cahierData", "sourceStats", "createdAt", "updatedAt"]
+    },
+    "BackgroundJobCheckpoint": {
+      "title": "BackgroundJobCheckpoint",
+      "description": "Persistent background job state, progress, context card, and per-chunk checkpoints",
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["cahier", "qcm"]
+        },
+        "roomId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["queued", "processing", "waiting_quota", "done", "partial", "failed"]
+        },
+        "queuePosition": {
+          "type": "integer"
+        },
+        "totalChunks": {
+          "type": "integer"
+        },
+        "doneChunks": {
+          "type": "integer"
+        },
+        "failedChunkIndices": {
+          "type": "array"
+        },
+        "step": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "error": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "nextRetryAt": {
+          "type": "integer"
+        },
+        "contextCard": {
+          "type": "object"
+        },
+        "chunkResults": {
+          "type": "object"
+        },
+        "meta": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["jobId", "ownerId", "type", "roomId", "status", "queuePosition", "totalChunks", "doneChunks", "failedChunkIndices", "step", "detail", "meta", "createdAt", "updatedAt"]
+    },
+    "ZipLesson": {
+      "title": "ZipLesson",
+      "description": "Imported ZIP lesson bundle (metadata, SVG schemas, QCM questions, and chunked PDF manifest) shared across all members of a study room",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "zipId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "moduleId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "module": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "titre": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "matiere": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "lessonFileName": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "schemas": {
+          "type": "array"
+        },
+        "questions": {
+          "type": "array"
+        },
+        "schemaCount": {
+          "type": "integer"
+        },
+        "questionCount": {
+          "type": "integer"
+        },
+        "pdfByteLength": {
+          "type": "integer"
+        },
+        "pdfChunkCount": {
+          "type": "integer"
+        },
+        "pdfSha256": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "fileSizeBytes": {
+          "type": "integer"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "creatorName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "importedAt": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["roomId", "zipId", "moduleId", "module", "titre", "matiere", "lessonFileName", "schemas", "questions", "schemaCount", "questionCount", "pdfByteLength", "pdfChunkCount", "pdfSha256", "fileSizeBytes", "createdBy", "creatorName", "importedAt", "createdAt", "updatedAt"]
+    },
+    "ZipPdfChunk": {
+      "title": "ZipPdfChunk",
+      "description": "Base64-encoded binary slice of an imported ZIP lesson PDF stored under the room ZIP lesson",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "zipId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chunkIndex": {
+          "type": "integer"
+        },
+        "totalChunks": {
+          "type": "integer"
+        },
+        "dataBase64": {
+          "type": "string",
+          "maxLength": 600000
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["roomId", "zipId", "chunkIndex", "totalChunks", "dataBase64", "createdBy", "createdAt"]
+    },
+    "ZipAttempt": {
+      "title": "ZipAttempt",
+      "description": "Live collaborative ZIP QCM attempt and score for one room member",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "zipId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "answers": {
+          "type": "object"
+        },
+        "answeredCount": {
+          "type": "integer"
+        },
+        "score": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "submitted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["roomId", "zipId", "userId", "displayName", "answers", "answeredCount", "score", "totalQuestions", "submitted", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/appSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Global app settings document (global) readable by verified users and writable only by the super admin"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile isolated by userId (admin read access)"
+    },
+    "/users/{userId}/chunkCache/{cacheKey}": {
+      "schema": { "$ref": "#/entities/ChunkCacheEntry" },
+      "description": "Per-user content-addressed AI chunk cache keyed by sha256(chunkText + promptVersion + modelId)"
+    },
+    "/users/{userId}/notebookCache/{cacheKey}": {
+      "schema": { "$ref": "#/entities/NotebookCacheEntry" },
+      "description": "Per-user content-addressed whole-notebook cache keyed by file text hash + promptVersion"
+    },
+    "/users/{userId}/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/BackgroundJobCheckpoint" },
+      "description": "Persistent background job state and chunk checkpoints for live status & resume"
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/StudyRoom" },
+      "description": "Shared study room for partners"
+    },
+    "/rooms/{roomId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/RoomMember" },
+      "description": "Non-PII display members of a study room"
+    },
+    "/rooms/{roomId}/modules/{moduleId}": {
+      "schema": { "$ref": "#/entities/RoomModule" },
+      "description": "Academic modules inside a study room"
+    },
+    "/rooms/{roomId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonCahier" },
+      "description": "Uploaded lessons and Mon Cahier summaries"
+    },
+    "/rooms/{roomId}/qcms/{qcmId}": {
+      "schema": { "$ref": "#/entities/QcmQuiz" },
+      "description": "Shared QCM quizzes for a lesson"
+    },
+    "/rooms/{roomId}/qcms/{qcmId}/attempts/{attemptUserId}": {
+      "schema": { "$ref": "#/entities/QcmAttempt" },
+      "description": "Per-user live QCM attempt synced in real time"
+    },
+    "/rooms/{roomId}/zipLessons/{zipLessonId}": {
+      "schema": { "$ref": "#/entities/ZipLesson" },
+      "description": "Imported ZIP lessons (metadata, SVG schemas, QCM questions, PDF chunk manifest) synced across room members"
+    },
+    "/rooms/{roomId}/zipLessons/{zipLessonId}/pdfChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/ZipPdfChunk" },
+      "description": "Ordered base64 PDF binary slices belonging to a room ZIP lesson"
+    },
+    "/rooms/{roomId}/zipLessons/{zipLessonId}/attempts/{attemptUserId}": {
+      "schema": { "$ref": "#/entities/ZipAttempt" },
+      "description": "Per-user live ZIP QCM attempt and score synced across room members"
+    }
+  }
+}
